@@ -32,10 +32,10 @@ jobs:
         run: rustup target add aarch64-linux-android
       - name: Check Android
         run: cargo check --target aarch64-linux-android
-      - name: Install nsh 0.8.0
+      - name: Install nsh 0.9.0
         run: |
           curl -fsSL -o "$RUNNER_TEMP/nsh.tar.gz" \
-            https://github.com/longbridge/nsh/releases/download/v0.8.0/nsh-linux-x86_64.tar.gz
+            https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-linux-x86_64.tar.gz
           mkdir -p "$RUNNER_TEMP/nsh"
           tar -xzf "$RUNNER_TEMP/nsh.tar.gz" -C "$RUNNER_TEMP/nsh"
           echo "$(dirname "$(find "$RUNNER_TEMP/nsh" -type f -name nsh | head -n 1)")" >> "$GITHUB_PATH"
