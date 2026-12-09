@@ -41,6 +41,11 @@ jobs:
           echo "$(dirname "$(find "$RUNNER_TEMP/nsh" -type f -name nsh | head -n 1)")" >> "$GITHUB_PATH"
       - name: Test app
         run: nsh test tests/app
+      - name: Free disk space for the second app build
+        run: |
+          rm -rf tests/app/target
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/lib/android
+          df -h /
       - name: Test packaged crate
         run: scripts/check-package.sh
 
