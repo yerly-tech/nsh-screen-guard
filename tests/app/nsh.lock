@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "nsh-screen-guard",
+      "version": "0.1.0",
+      "path": "../..",
+      "module": "nsh-screen-guard/native",
+      "exports": {
+        "nsh-screen-guard": "./src/index.tsx"
+      }
+    }
+  ]
+}

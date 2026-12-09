@@ -1,0 +1,8 @@
+{
+  "name": "Screen Guard Android Measure",
+  "id": "com.example.screenguardandroidmeasure",
+  "version": "1.0.0",
+  "build": 1,
+  "rust": ".",
+  "root": "App"
+}
