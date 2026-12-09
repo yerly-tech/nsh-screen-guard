@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Upgraded to nsh 0.8.0 and made the headless fake's support check independent of the host platform.
+- Upgraded to nsh 0.9.0 and made the headless fake's support check independent of the host platform.
 
 ### Known Issues
 

@@ -4,7 +4,7 @@ nsh-screen-guard keeps sensitive Native Shell app screens out of screenshots and
 
 ## Install
 
-With [Native Shell (`nsh`)](https://github.com/longbridge/nsh) 0.8.0:
+With [Native Shell (`nsh`)](https://github.com/longbridge/nsh) 0.9.0:
 
 ```sh
 nsh add nsh-screen-guard
@@ -43,7 +43,7 @@ Guards nest: protection remains active until the last guard is released. A compo
 
 | Platform | What it does | Measured on |
 |---|---|---|
-| Android | Sets `FLAG_SECURE` on the activity window in front when the first guard starts, blanking screenshots, recordings, and the recent-apps thumbnail. The root view also rejects touches while another window obscures it. | No emulator/device result or Android OS version and date is recorded in this repository. CI checks the `aarch64-linux-android` build on Ubuntu 24.04 with nsh 0.8.0; that CI coverage was added 2026-12-02. |
+| Android | Sets `FLAG_SECURE` on the activity window in front when the first guard starts, blanking screenshots, recordings, and the recent-apps thumbnail. The root view also rejects touches while another window obscures it. | No emulator/device result or Android OS version and date is recorded in this repository. CI checks the `aarch64-linux-android` build on Ubuntu 24.04 with nsh 0.9.0; that CI coverage was added 2026-12-02. |
 | iOS | Recording and mirroring cannot be blocked. While either is active, a system-blur cover with the centered app icon covers the key window; the same cover protects the app-switcher snapshot while the app is inactive. | No simulator/device result or iOS version and date is recorded in this repository. CI lints the `aarch64-apple-ios` backend on `macos-latest`; that CI coverage was added 2026-12-03. |
 | macOS | Sets every app window to `NSWindowSharingNone`, including a window opened later when it becomes key. | macOS 27.2.1, 2026-12-02: real AppKit windows, nested guards, and late key windows were exercised. Screen capture itself was not measured because Screen Recording permission was unavailable. |
 | Windows | Excludes every process top-level window using `WDA_EXCLUDEFROMCAPTURE`; before Windows 10 version 2004 it falls back to `WDA_MONITOR`, which shows a black capture. | Built, linted, and Rust-tested in `windows-latest` CI; that coverage was added 2026-12-02. No Windows version-specific capture measurement is recorded. |
@@ -54,7 +54,7 @@ Guards nest: protection remains active until the last guard is released. A compo
 
 ## Limits
 
-- Android: nsh 0.8.0 has no public activity-created or other lifecycle callback an nshm can register. The secure flag and touch filter apply to the activity window in front when the first guard starts. An activity recreated while a guard is held, for example after rotation, gets an unguarded window until all guards are released and a new guard starts. Release restores the window changed by the first guard, not whichever activity is then in front.
+- Android: nsh 0.9.0 has no public activity-created or other lifecycle callback an nshm can register. The secure flag and touch filter apply to the activity window in front when the first guard starts. An activity recreated while a guard is held, for example after rotation, gets an unguarded window until all guards are released and a new guard starts. Release restores the window changed by the first guard, not whichever activity is then in front.
 - macOS: the guard covers every app window, visible or not, and asks AppKit to restore their previous sharing types on the last release. The macOS 27.2.1 restore limit above means restoration cannot currently be relied upon. Leaving a window out of capture also keeps it out of system services that read its content, as Apple documents.
 - iOS: a future API may let the app supply its own cover view; this version always uses the system blur and app icon.
 - Windows: `WDA_EXCLUDEFROMCAPTURE` requires Windows 10 version 2004 (build 19041) or later. The guard enumerates process top-level windows when it starts, so a window opened while a guard is held is not covered until all guards are released and a new guard starts.

@@ -6,7 +6,7 @@ By participating in this project, you agree to follow our [Code of Conduct](CODE
 
 ## Development setup
 
-Install the prerequisites listed in the [README](README.md#install): Rust 1.97 or newer, Native Shell (`nsh`) 0.8.0, and Cargo. No Node.js or npm install is needed.
+Install the prerequisites listed in the [README](README.md#install): Rust 1.97 or newer, Native Shell (`nsh`) 0.9.0, and Cargo. No Node.js or npm install is needed.
 
 Run the initial checks from the repository root:
 

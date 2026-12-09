@@ -10,7 +10,7 @@
 //! https://developer.android.com/reference/android/view/View#setFilterTouchesWhenObscured(boolean)
 //! (the Android reference, read before this code).
 //!
-//! nsh 0.8.0 has no public activity-created or other lifecycle callback an
+//! nsh 0.9.0 has no public activity-created or other lifecycle callback an
 //! nshm can register: the activity tracking in `Permissions.java` is
 //! private to nsh. The guard therefore covers the activity in front when the
 //! first guard starts. A window made later (an activity recreated for a
@@ -19,7 +19,7 @@
 //! global ref, so `clear` restores the window `apply` changed, not whichever
 //! activity is in front when the last guard goes.
 //!
-//! This calls the runtime activity accessor that nsh 0.8.0's public
+//! This calls the runtime activity accessor that nsh 0.9.0's public
 //! `presenting_activity` wraps, inside the JNI native frame nsh runs
 //! main-thread tasks in, where the app class loader finds it.
 
