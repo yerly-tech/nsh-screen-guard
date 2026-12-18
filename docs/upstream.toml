@@ -1,7 +1,7 @@
 # The upstream nsh release this repository is pinned to.
-pin = "0.9.0"
-measured = "measured on nsh 0.9.0 (24aaed6), 2026-12-09"
+pin = "0.10.1"
+measured = "measured on nsh 0.10.1 (b799cb0), 2026-12-18"
 
 [check]
-question = "Does nsh 0.9.0 still build and pass this repository's checks?"
-answer = "Yes. cargo test, nsh test tests/app, cargo check --target aarch64-linux-android, and cargo clippy --target aarch64-apple-ios -- -D warnings all passed on 2026-12-09."
+question = "Does nsh 0.10.1 still build and pass this repository's checks?"
+answer = "On 2026-12-18, cargo fmt --check, cargo clippy --all-targets -- -D warnings, cargo test, nsh test tests/app, and scripts/check-package.sh passed on Linux. cargo check passed for aarch64-linux-android, aarch64-apple-darwin, and x86_64-pc-windows-gnu. cargo clippy --target aarch64-apple-ios -- -D warnings was blocked by missing xcrun and the iOS SDK."
