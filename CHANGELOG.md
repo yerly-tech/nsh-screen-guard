@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Upgraded to nsh 0.10.1 and made the headless fake's support check independent of the host platform.
+- Upgraded to nsh 0.11.1 and made the headless fake's support check independent of the host platform.
 - The README's Android and iOS rows state the 2026-12-03 emulator and simulator results, and what they left unmeasured.
 
 ### Known Issues
